@@ -17,6 +17,8 @@ Vehicle insurance fraud increasingly involves manipulated repair photos or AI-ge
 4. **Insurance Investigators / Admins** review flagged claims, inspect visual evidence and forensic details, and record final decisions (**Approve Claim**, **Reject Claim**, **Request Manual Verification**) with remarks. An AI prediction never automatically establishes fraud—final decisions remain with authorized investigators.
 
 ---
+<img width="1916" height="907" alt="image" src="https://github.com/user-attachments/assets/c42abda7-c24c-42df-b629-c80a623b258d" />
+
 
 ## 2. Technology Stack
 
@@ -130,6 +132,7 @@ python -m venv .venv
 pip install -r requirements.txt
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/7c47a782-7383-49f2-aeb0-3ae7ab401f91" />
 
 ### Step 3: Backend Setup
 ```bash
@@ -181,6 +184,8 @@ To connect a real trained CNN model:
 To enable YOLO damage localization, set `YOLO_MODEL_PATH=/path/to/damage_yolov8.pt` and restart `uvicorn`.
 
 ---
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/0ea88883-99a4-46ca-9128-dbb3ba666dc6" />
+
 
 ## 7. API Documentation
 
@@ -188,6 +193,7 @@ To enable YOLO damage localization, set `YOLO_MODEL_PATH=/path/to/damage_yolov8.
 - `GET /health` — Returns service status, compute device (`cpu`/`cuda`), CNN load status, and YOLO load status.
 - `POST /predict` (`multipart/form-data` with `file`) — Returns `prediction`, `confidence`, `authentic_probability`, `suspicious_probability`, `model_status`, `is_demo_prediction`, `disclaimer`, and `analysis_details` (image quality, texture consistency, noise/ELA, edge artifacts, structural block ratio, EXIF metadata, and base64 ELA heatmap).
 - `POST /detect-damage` (`multipart/form-data` with `file`) — Optional YOLO damage bounding-box localization; returns `model_unavailable` if no YOLO weights are configured.
+<img width="1887" height="905" alt="image" src="https://github.com/user-attachments/assets/90d80cae-d1e1-4b23-a3d2-3af151a93633" />
 
 ### Express Backend (`http://127.0.0.1:5000/api`)
 - `GET /api/health` — Backend & AI service connectivity status
@@ -205,6 +211,8 @@ To enable YOLO damage localization, set `YOLO_MODEL_PATH=/path/to/damage_yolov8.
 - `GET /api/analytics/dashboard` — Aggregated database metrics and Recharts datasets
 
 ---
+<img width="1917" height="910" alt="image" src="https://github.com/user-attachments/assets/3cf50ac1-8823-45b0-8e9b-094410b804b9" />
+
 
 ## 8. Troubleshooting
 
@@ -212,6 +220,8 @@ To enable YOLO damage localization, set `YOLO_MODEL_PATH=/path/to/damage_yolov8.
 - **Image Upload Rejected:** Ensure the file is a valid `.jpg`, `.jpeg`, or `.png` under 10 MB with matching JPEG/PNG file headers.
 - **MongoDB Connection Error:** Start local `mongod` on port `27017`, update `MONGODB_URI` for Atlas, or enable `USE_MEMORY_DB_FALLBACK=true` for local development.
 - **Missing `python-multipart` in FastAPI:** Run `pip install python-multipart` inside your Python environment.
+- <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/0f376e30-b2be-4399-b75c-bc4c9e276e80" />
+
 
 ## 9. Testing
 
@@ -246,18 +256,10 @@ API smoke tests:
 curl http://127.0.0.1:5000/api/health
 curl http://127.0.0.1:8000/health
 ```
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/e6c91c13-667e-4e2f-8745-c5d8cf20a23a" />
 
-## 10. Application Screenshots
 
-Add final screenshots to a `docs/screenshots/` directory before submission and link them here:
-
-1. Landing page
-2. Customer claim submission workflow
-3. Investigator claim queue
-4. Claim analysis and forensic evidence
-5. Analytics dashboard
-
-## 11. AI Development Experience
+## 10. AI Development Experience
 
 This project used the Code0 VS Code Extension for targeted implementation support during development. Code0 suggestions were treated as drafts: generated code was reviewed, adapted, built, tested, and verified against the running application before being retained.
 
@@ -271,7 +273,7 @@ This project used the Code0 VS Code Extension for targeted implementation suppor
 | Debugging and CORS handling | Helped identify frontend/backend origin mismatches and API error handling | Tested both `localhost` and `127.0.0.1` origins and rebuilt the frontend | Registration and API requests work across supported local origins |
 | Preloader and UI animation | Guided implementation of an animated insurance-agency welcome experience | Verified reduced-motion behavior, build output, and visual load sequence | A unique branded preloader appears for 2.2 seconds on initial page load |
 
-## 12. Known Limitations
+## 11. Known Limitations
 
 - The demo AI mode uses deterministic computer-vision heuristics when no trained CNN checkpoint is available; it is not a validated fraud detector.
 - Optional YOLO and comparison-model predictions depend on locally configured model weights.
