@@ -84,7 +84,6 @@ export default function SettingsPage() {
   return (
     <AppLayout title="Profile & Settings" subtitle="Manage your account details, security, and session">
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Account Overview */}
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-4">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0B1E3D] text-sky-300">
@@ -126,8 +125,6 @@ export default function SettingsPage() {
             Sign Out
           </button>
         </div>
-
-        {/* Edit Profile + Password Forms */}
         <div className="space-y-6 lg:col-span-8">
           <form onSubmit={handleSaveProfile} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <h2 className="text-base font-bold text-[#0B1E3D]">Edit Profile</h2>

@@ -190,7 +190,6 @@ export default function SubmitClaimPage() {
       }
     >
       <form onSubmit={handleSubmitAndAnalyze} className="grid gap-6 lg:grid-cols-12">
-        {/* Left column: Claim Metadata Form */}
         <div className="space-y-6 lg:col-span-7">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <h2 className="text-base font-bold text-[#0B1E3D]">Policyholder & Vehicle Details</h2>
@@ -322,8 +321,6 @@ export default function SubmitClaimPage() {
             </div>
           </div>
         </div>
-
-        {/* Right column: Drag & Drop Image Upload + Analyze CTA */}
         <div className="space-y-6 lg:col-span-5">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <h2 className="text-base font-bold text-[#0B1E3D]">Accident Image Upload</h2>
@@ -379,8 +376,6 @@ export default function SubmitClaimPage() {
                     className="max-h-64 w-full object-contain"
                   />
                 </div>
-
-                {/* Upload Progress */}
                 {(uploading || uploadProgress > 0) && (
                   <div>
                     <div className="flex justify-between text-xs font-medium text-slate-600">

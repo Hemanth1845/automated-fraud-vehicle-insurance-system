@@ -45,8 +45,6 @@ export default function ClaimDetailPage() {
 
   const [viewMode, setViewMode] = useState<'original' | 'ela'>('original');
   const [analyzing, setAnalyzing] = useState(false);
-
-  // Investigator decision state
   const [decisionAction, setDecisionAction] = useState<
     'Approve Claim' | 'Reject Claim' | 'Request Manual Verification'
   >('Approve Claim');
@@ -157,7 +155,6 @@ export default function ClaimDetailPage() {
         </div>
       ) : (
         <div className="space-y-6">
-          {/* Explicit Demo Mode Notice (Investigator only) */}
           {isInvestigator &&
             (analysis?.isDemoPrediction || claim.isDemoData || analysis?.modelStatus === 'demo_mode') && (
               <div className="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
@@ -165,8 +162,8 @@ export default function ClaimDetailPage() {
                 <div>
                   <div className="font-bold">
                     {claim.isDemoData
-                      ? 'Sample Demo Record — Not a Real Claim'
-                      : 'Demo Mode Analysis — No Trained CNN Model Connected'}
+                      ? 'Sample Demo Record â€” Not a Real Claim'
+                      : 'Demo Mode Analysis â€” No Trained CNN Model Connected'}
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-amber-800">
                     {analysis?.disclaimer ||
@@ -175,10 +172,7 @@ export default function ClaimDetailPage() {
                 </div>
               </div>
             )}
-
-          {/* Top Grid: Image Preview + (AI Classification for Investigator / Investigator Reply for Customer) */}
           <div className="grid gap-6 lg:grid-cols-12">
-            {/* Uploaded Image */}
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-6">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
                 <h2 className="text-sm font-bold text-[#0B1E3D]">
@@ -245,7 +239,6 @@ export default function ClaimDetailPage() {
             </div>
 
             {isInvestigator ? (
-              /* AI Classification Card (Investigator only) */
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-6">
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
                 <div>
@@ -276,7 +269,6 @@ export default function ClaimDetailPage() {
 
               {analysis ? (
                 <div className="mt-5 space-y-4">
-                  {/* Probability Bars */}
                   <div>
                     <div className="flex justify-between text-xs font-semibold">
                       <span className="text-emerald-700">Authenticity Probability</span>
@@ -323,8 +315,6 @@ export default function ClaimDetailPage() {
                       </div>
                     </div>
                   </div>
-
-                  {/* Optional YOLO Damage Detection */}
                   {analysis.damageDetection && (
                     <div className="rounded-xl border border-slate-200 bg-[#F9FBFE] p-3.5 text-xs">
                       <div className="flex items-center justify-between font-semibold text-[#0B1E3D]">
@@ -367,7 +357,6 @@ export default function ClaimDetailPage() {
               )}
               </div>
             ) : (
-              /* Customer View: Claim Status & Investigator Reply Only */
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-6 flex flex-col justify-between">
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
@@ -411,8 +400,6 @@ export default function ClaimDetailPage() {
               </div>
             )}
           </div>
-
-          {/* Multi-Model Comparison (Investigator only: CNN, YOLO, ResNet18, VGG16, MobileNetV2) */}
           {isInvestigator && analysis?.modelComparisons && analysis.modelComparisons.length > 0 && (
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
@@ -432,7 +419,6 @@ export default function ClaimDetailPage() {
               </div>
 
               <div className="mt-5 grid gap-6 lg:grid-cols-12">
-                {/* Per-model probability bars */}
                 <div className="space-y-3 lg:col-span-6">
                   {analysis.modelComparisons.map((m) => {
                     const loaded = m.status === 'model_loaded';
@@ -523,7 +509,7 @@ export default function ClaimDetailPage() {
                               )}
                               {m.forensic_flags && m.forensic_flags.length > 0 && (
                                 <div className="pt-1 text-[11px] text-amber-800">
-                                  <strong>Image Forensic Factors:</strong> {m.forensic_flags.join(' · ')}
+                                  <strong>Image Forensic Factors:</strong> {m.forensic_flags.join(' Â· ')}
                                 </div>
                               )}
                             </div>
@@ -537,8 +523,6 @@ export default function ClaimDetailPage() {
                     );
                   })}
                 </div>
-
-                {/* Grouped Bar Chart comparing all 5 models */}
                 <div className="rounded-xl border border-slate-200 bg-[#F9FBFE] p-4 lg:col-span-6">
                   <div className="text-xs font-bold uppercase tracking-wide text-slate-600">
                     Probability Comparison Chart (%)
@@ -568,8 +552,6 @@ export default function ClaimDetailPage() {
               </div>
             </div>
           )}
-
-          {/* F. Detailed Image Analysis Section (Investigator only) */}
           {isInvestigator && details && (
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
               <div className="border-b border-slate-100 pb-4">
@@ -580,7 +562,6 @@ export default function ClaimDetailPage() {
               </div>
 
               <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {/* 1. Image Quality */}
                 {details.image_quality && (
                   <div className="rounded-xl border border-slate-200 bg-[#F9FBFE] p-4">
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#0B1E3D]">
@@ -591,13 +572,13 @@ export default function ClaimDetailPage() {
                       <div className="flex justify-between">
                         <dt className="text-slate-500">Dimensions</dt>
                         <dd className="font-semibold tabular-nums">
-                          {details.image_quality.width} × {details.image_quality.height}
+                          {details.image_quality.width} Ã— {details.image_quality.height}
                         </dd>
                       </div>
                       <div className="flex justify-between">
                         <dt className="text-slate-500">Format / Size</dt>
                         <dd className="font-semibold tabular-nums">
-                          {details.image_quality.format} · {details.image_quality.file_size_kb} KB
+                          {details.image_quality.format} Â· {details.image_quality.file_size_kb} KB
                         </dd>
                       </div>
                       <div className="flex justify-between">
@@ -610,8 +591,6 @@ export default function ClaimDetailPage() {
                     </dl>
                   </div>
                 )}
-
-                {/* 2. Texture Consistency */}
                 {details.texture_consistency && (
                   <div className="rounded-xl border border-slate-200 bg-[#F9FBFE] p-4">
                     <div className="flex items-center justify-between">
@@ -640,8 +619,6 @@ export default function ClaimDetailPage() {
                     </dl>
                   </div>
                 )}
-
-                {/* 3. Noise Pattern & ELA */}
                 {details.noise_pattern && (
                   <div className="rounded-xl border border-slate-200 bg-[#F9FBFE] p-4">
                     <div className="flex items-center justify-between">
@@ -676,8 +653,6 @@ export default function ClaimDetailPage() {
                     </dl>
                   </div>
                 )}
-
-                {/* 4. Edge Artifacts */}
                 {details.edge_artifacts && (
                   <div className="rounded-xl border border-slate-200 bg-[#F9FBFE] p-4">
                     <div className="flex items-center justify-between">
@@ -706,8 +681,6 @@ export default function ClaimDetailPage() {
                     </dl>
                   </div>
                 )}
-
-                {/* 5. Structural Irregularities */}
                 {details.structural_irregularities && (
                   <div className="rounded-xl border border-slate-200 bg-[#F9FBFE] p-4">
                     <div className="flex items-center justify-between">
@@ -727,7 +700,7 @@ export default function ClaimDetailPage() {
                     </div>
                     <dl className="mt-3 space-y-1.5 text-xs">
                       <div className="flex justify-between">
-                        <dt className="text-slate-500">8×8 Block Ratio</dt>
+                        <dt className="text-slate-500">8Ã—8 Block Ratio</dt>
                         <dd className="font-semibold tabular-nums">
                           {details.structural_irregularities.block_boundary_ratio}
                         </dd>
@@ -736,8 +709,6 @@ export default function ClaimDetailPage() {
                     </dl>
                   </div>
                 )}
-
-                {/* 6. EXIF Metadata & AI-Generation Suspicion */}
                 {details.metadata && (
                   <div className="rounded-xl border border-slate-200 bg-[#F9FBFE] p-4">
                     <div className="flex items-center justify-between">
@@ -789,8 +760,6 @@ export default function ClaimDetailPage() {
               )}
             </div>
           )}
-
-          {/* Claim Metadata + Investigator Decision Controls */}
           <div className="grid gap-6 lg:grid-cols-12">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-6">
               <h2 className="text-base font-bold text-[#0B1E3D]">Claim & Vehicle Information</h2>
@@ -916,8 +885,6 @@ export default function ClaimDetailPage() {
                   </button>
                 </form>
               )}
-
-              {/* Investigation Audit History */}
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <h2 className="text-base font-bold text-[#0B1E3D]">
                   {isInvestigator ? 'Investigation Audit Trail' : 'Investigator Responses'}
@@ -937,7 +904,7 @@ export default function ClaimDetailPage() {
                           </span>
                         </div>
                         <div className="mt-1 text-slate-600">
-                          Reviewed by <strong>{rec.investigatorName}</strong> · Status:{' '}
+                          Reviewed by <strong>{rec.investigatorName}</strong> Â· Status:{' '}
                           <span className="font-semibold">{rec.newStatus}</span>
                         </div>
                         <p className="mt-1.5 text-slate-700">{rec.remarks}</p>

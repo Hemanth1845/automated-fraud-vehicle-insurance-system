@@ -3,8 +3,6 @@ const InsuranceClaim = require('../models/InsuranceClaim');
 const { authenticate } = require('../middleware/auth');
 
 const router = express.Router();
-
-// GET /api/analytics/dashboard
 router.get('/dashboard', authenticate, async (req, res, next) => {
   try {
     const { dateFrom, dateTo } = req.query;
@@ -64,8 +62,6 @@ router.get('/dashboard', authenticate, async (req, res, next) => {
         ? [{ name: 'Pending Analysis', value: pendingAnalysisClaims, color: '#94a3b8' }]
         : []),
     ];
-
-    // Monthly grouping sorted chronologically
     const monthBuckets = new Map();
     for (const claim of claims) {
       const dt = new Date(claim.createdAt);

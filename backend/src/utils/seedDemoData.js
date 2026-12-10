@@ -7,11 +7,6 @@ const InsuranceClaim = require('../models/InsuranceClaim');
 const AnalysisResult = require('../models/AnalysisResult');
 const InvestigationRecord = require('../models/InvestigationRecord');
 const { UPLOAD_ROOT } = require('../middleware/upload');
-
-/**
- * Generates a valid PNG image buffer in pure Node.js (no external binary dependency)
- * so seeded demo claims have real previewable image files on disk.
- */
 function createSamplePng(width, height, bgColor, accentColor) {
   const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 

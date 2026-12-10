@@ -76,8 +76,6 @@ export default function InvestigatorDashboardPage() {
           {error}
         </div>
       )}
-
-      {/* KPI Summary */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between text-xs font-semibold uppercase text-slate-500">
@@ -85,7 +83,7 @@ export default function InvestigatorDashboardPage() {
             <FileText className="h-4 w-4 text-sky-600" />
           </div>
           <div className="mt-2 text-2xl font-bold tabular-nums text-[#0B1E3D]">
-            {stats?.totalClaims ?? '—'}
+            {stats?.totalClaims ?? 'â€”'}
           </div>
         </div>
 
@@ -95,7 +93,7 @@ export default function InvestigatorDashboardPage() {
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
           </div>
           <div className="mt-2 text-2xl font-bold tabular-nums text-emerald-700">
-            {stats?.authenticClaims ?? '—'}
+            {stats?.authenticClaims ?? 'â€”'}
           </div>
         </div>
 
@@ -105,7 +103,7 @@ export default function InvestigatorDashboardPage() {
             <ShieldAlert className="h-4 w-4 text-rose-600" />
           </div>
           <div className="mt-2 text-2xl font-bold tabular-nums text-rose-700">
-            {stats?.suspiciousClaims ?? '—'}
+            {stats?.suspiciousClaims ?? 'â€”'}
           </div>
         </div>
 
@@ -115,7 +113,7 @@ export default function InvestigatorDashboardPage() {
             <Clock className="h-4 w-4 text-amber-600" />
           </div>
           <div className="mt-2 text-2xl font-bold tabular-nums text-amber-700">
-            {stats?.pendingReviews ?? '—'}
+            {stats?.pendingReviews ?? 'â€”'}
           </div>
         </div>
 
@@ -127,8 +125,6 @@ export default function InvestigatorDashboardPage() {
           </div>
         </div>
       </div>
-
-      {/* Filters & Search Bar */}
       <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-500">
           <Filter className="h-3.5 w-3.5" />
@@ -225,8 +221,6 @@ export default function InvestigatorDashboardPage() {
           </button>
         </div>
       </div>
-
-      {/* Claims Table */}
       <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div className="overflow-x-auto">
           {loading ? (

@@ -156,10 +156,7 @@ export default function AppLayout({
 
   return (
     <div className="flex min-h-screen bg-[#F4F7FB]">
-      {/* Desktop sidebar */}
       <aside className="hidden w-64 shrink-0 lg:block">{renderSidebarContent()}</aside>
-
-      {/* Mobile drawer */}
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="fixed inset-0 bg-slate-900/60" onClick={() => setSidebarOpen(false)} />

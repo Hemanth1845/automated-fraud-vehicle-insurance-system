@@ -71,8 +71,6 @@ export default function AnalyticsPage() {
           </span>
         </div>
       )}
-
-      {/* Date Filters */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
         <div className="flex flex-wrap items-center gap-3">
           <Calendar className="h-4 w-4 text-slate-500" />
@@ -130,7 +128,6 @@ export default function AnalyticsPage() {
         </div>
       ) : (
         <div className="grid gap-6 lg:grid-cols-2">
-          {/* 1. Authentic vs Suspicious Pie Chart */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <h2 className="text-base font-bold text-[#0B1E3D]">Authentic vs Suspicious Claims</h2>
             <p className="text-xs text-slate-500">AI classification breakdown across stored claims</p>
@@ -164,8 +161,6 @@ export default function AnalyticsPage() {
               )}
             </div>
           </div>
-
-          {/* 2. Monthly Claim Submissions Bar Chart */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <h2 className="text-base font-bold text-[#0B1E3D]">Monthly Claim Submissions</h2>
             <p className="text-xs text-slate-500">Authentic vs suspicious submissions per month</p>
@@ -183,8 +178,6 @@ export default function AnalyticsPage() {
               </ResponsiveContainer>
             </div>
           </div>
-
-          {/* 3. Fraud Detection Trend Line Chart */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <h2 className="text-base font-bold text-[#0B1E3D]">Suspicious Claim Rate Trend (%)</h2>
             <p className="text-xs text-slate-500">Percentage of monthly claims flagged suspicious</p>
@@ -208,8 +201,6 @@ export default function AnalyticsPage() {
               </ResponsiveContainer>
             </div>
           </div>
-
-          {/* 4. Investigation Status Breakdown */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <h2 className="text-base font-bold text-[#0B1E3D]">Claim Investigation Status</h2>
             <p className="text-xs text-slate-500">Current workflow distribution across review states</p>

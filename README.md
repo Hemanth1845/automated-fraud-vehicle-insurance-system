@@ -212,3 +212,70 @@ To enable YOLO damage localization, set `YOLO_MODEL_PATH=/path/to/damage_yolov8.
 - **Image Upload Rejected:** Ensure the file is a valid `.jpg`, `.jpeg`, or `.png` under 10 MB with matching JPEG/PNG file headers.
 - **MongoDB Connection Error:** Start local `mongod` on port `27017`, update `MONGODB_URI` for Atlas, or enable `USE_MEMORY_DB_FALLBACK=true` for local development.
 - **Missing `python-multipart` in FastAPI:** Run `pip install python-multipart` inside your Python environment.
+
+## 9. Testing
+
+Run the frontend production build:
+
+```bash
+cd frontend
+npm ci
+npm run build
+```
+
+Run backend unit tests:
+
+```bash
+cd backend
+npm ci
+npm test
+```
+
+Test the major workflows manually with the demo accounts:
+
+1. Register or log in as the customer demo account.
+2. Submit a claim with a JPG, JPEG, or PNG vehicle image under 10 MB.
+3. Analyze the claim and confirm that demo mode is clearly identified.
+4. Log in as the investigator demo account.
+5. Filter the claim queue, open the claim, review forensic metrics, and record an investigation decision.
+6. Confirm that customer and investigator profile updates persist after refresh.
+
+API smoke tests:
+
+```bash
+curl http://127.0.0.1:5000/api/health
+curl http://127.0.0.1:8000/health
+```
+
+## 10. Application Screenshots
+
+Add final screenshots to a `docs/screenshots/` directory before submission and link them here:
+
+1. Landing page
+2. Customer claim submission workflow
+3. Investigator claim queue
+4. Claim analysis and forensic evidence
+5. Analytics dashboard
+
+## 11. AI Development Experience
+
+This project used the Code0 VS Code Extension for targeted implementation support during development. Code0 suggestions were treated as drafts: generated code was reviewed, adapted, built, tested, and verified against the running application before being retained.
+
+### Code0 Activity Log
+
+| Activity | How Code0 helped | Independent verification | Final outcome |
+|---|---|---|---|
+| React component development | Generated and refactored dashboard, authentication, and claim-detail UI structure | Reviewed JSX/TypeScript, ran `npm run build`, and tested routes in the browser | Responsive React workflows render correctly with role-based navigation |
+| Express API creation | Assisted with REST route structure and request validation patterns | Checked auth, claim, upload, and analytics endpoints plus database responses | Structured Express APIs support customers and investigators |
+| MongoDB integration | Assisted with Mongoose models and local/Atlas connection handling | Verified Atlas seeding and `/api/health`, then inspected persisted demo records | Users and claims persist successfully in MongoDB |
+| Debugging and CORS handling | Helped identify frontend/backend origin mismatches and API error handling | Tested both `localhost` and `127.0.0.1` origins and rebuilt the frontend | Registration and API requests work across supported local origins |
+| Preloader and UI animation | Guided implementation of an animated insurance-agency welcome experience | Verified reduced-motion behavior, build output, and visual load sequence | A unique branded preloader appears for 2.2 seconds on initial page load |
+
+## 12. Known Limitations
+
+- The demo AI mode uses deterministic computer-vision heuristics when no trained CNN checkpoint is available; it is not a validated fraud detector.
+- Optional YOLO and comparison-model predictions depend on locally configured model weights.
+- Demo-mode confidence scores are investigative indicators, not independently validated probabilities.
+- Uploaded image files are stored on local disk, so cloud deployment requires object storage such as S3 or Azure Blob Storage.
+- The MongoDB memory fallback is intended for local development and testing, not production durability.
+- A reverse proxy and TLS termination are required for a production deployment.

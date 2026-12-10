@@ -196,7 +196,7 @@ class ModelManager:
             else:
                 self.cnn_loaded = False
                 self.cnn_load_error = f"Configured CNN_MODEL_PATH does not exist: {resolved}"
-                logger.info("%s — running in explicit Demo Mode.", self.cnn_load_error)
+                logger.info("%s â€” running in explicit Demo Mode.", self.cnn_load_error)
         else:
             self.cnn_loaded = False
             self.cnn_load_error = (
@@ -311,8 +311,6 @@ class ModelManager:
         rgb = image.convert("RGB")
         tensor = self.preprocess(rgb).unsqueeze(0).to(self.device)
         results: List[Dict[str, Any]] = []
-
-        # Collect actual triggered forensic flags from OpenCV/PIL analysis
         details = analysis_details or {}
         triggered_flags: List[str] = []
         meta = details.get("metadata") or {}

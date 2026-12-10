@@ -19,15 +19,30 @@ app.use(
 );
 app.use(
   cors({
-    origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
+    origin: (origin, callback) => {
+      const configuredOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
+        .split(',')
+        .map((value) => value.trim())
+        .filter(Boolean);
+      const allowedOrigins = new Set([
+        ...configuredOrigins,
+        'http://localhost:5173',
+        'http://127.0.0.1:5173',
+        'http://localhost:5174',
+        'http://127.0.0.1:5174',
+      ]);
+      if (!origin || allowedOrigins.has(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error(`CORS origin not allowed: ${origin}`));
+      }
+    },
     credentials: true,
   })
 );
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev'));
-
-// Serve uploaded claim images safely as static assets
 app.use('/uploads', express.static(path.resolve(UPLOAD_ROOT)));
 
 app.get('/api/health', async (_req, res) => {
@@ -43,13 +58,9 @@ app.get('/api/health', async (_req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/claims', claimRoutes);
 app.use('/api/analytics', analyticsRoutes);
-
-// 404 handler
 app.use((_req, res) => {
   res.status(404).json({ message: 'API endpoint not found.' });
 });
-
-// Central error handler
 app.use((err, _req, res, _next) => {
   console.error('[Error]', err);
   if (err.name === 'CastError') {

@@ -54,8 +54,6 @@ function sanitizeClaimForCustomer(claimDoc) {
   }
   return obj;
 }
-
-// POST /api/claims/upload-image
 router.post('/upload-image', authenticate, (req, res) => {
   uploadMiddleware.single('image')(req, res, (err) => {
     if (err) {
@@ -84,8 +82,6 @@ router.post('/upload-image', authenticate, (req, res) => {
     });
   });
 });
-
-// POST /api/claims
 router.post('/', authenticate, async (req, res, next) => {
   try {
     const {
@@ -166,8 +162,6 @@ router.post('/', authenticate, async (req, res, next) => {
     next(err);
   }
 });
-
-// POST /api/claims/:id/analyze
 router.post('/:id/analyze', authenticate, async (req, res, next) => {
   try {
     const claim = await InsuranceClaim.findById(req.params.id);
@@ -233,8 +227,6 @@ router.post('/:id/analyze', authenticate, async (req, res, next) => {
     next(err);
   }
 });
-
-// GET /api/claims/my
 router.get('/my', authenticate, async (req, res, next) => {
   try {
     const { search, aiPrediction, investigationStatus } = req.query;
@@ -265,8 +257,6 @@ router.get('/my', authenticate, async (req, res, next) => {
     next(err);
   }
 });
-
-// GET /api/claims (Investigator only)
 router.get('/', authenticate, requireRole('investigator'), async (req, res, next) => {
   try {
     const {
@@ -321,8 +311,6 @@ router.get('/', authenticate, requireRole('investigator'), async (req, res, next
     next(err);
   }
 });
-
-// GET /api/claims/:id
 router.get('/:id', authenticate, async (req, res, next) => {
   try {
     const claim = await InsuranceClaim.findById(req.params.id).populate('latestAnalysisId');
@@ -355,8 +343,6 @@ router.get('/:id', authenticate, async (req, res, next) => {
     next(err);
   }
 });
-
-// PATCH /api/claims/:id/investigate (Investigator only)
 router.patch('/:id/investigate', authenticate, requireRole('investigator'), async (req, res, next) => {
   try {
     const { action, remarks } = req.body;
@@ -413,8 +399,6 @@ router.patch('/:id/investigate', authenticate, requireRole('investigator'), asyn
     next(err);
   }
 });
-
-// DELETE /api/claims/:id (Owner customer or Investigator)
 router.delete('/:id', authenticate, async (req, res, next) => {
   try {
     const claim = await InsuranceClaim.findById(req.params.id);
@@ -431,8 +415,6 @@ router.delete('/:id', authenticate, async (req, res, next) => {
       InvestigationRecord.deleteMany({ claimId: claim._id }),
       InsuranceClaim.deleteOne({ _id: claim._id }),
     ]);
-
-    // Remove uploaded claim image from disk (skip shared demo images)
     if (!claim.isDemoData && claim.imagePath) {
       const resolved = path.resolve(claim.imagePath);
       const allowedBase = path.resolve(CLAIMS_UPLOAD_DIR);

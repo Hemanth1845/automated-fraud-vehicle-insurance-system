@@ -83,8 +83,6 @@ export default function CustomerDashboardPage() {
           </div>
         </div>
       )}
-
-      {/* KPI Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -92,7 +90,7 @@ export default function CustomerDashboardPage() {
             <FileText className="h-4 w-4 text-sky-600" />
           </div>
           <div className="mt-3 text-3xl font-bold tabular-nums text-[#0B1E3D]">
-            {loading ? '—' : summary?.totalClaims ?? 0}
+            {loading ? 'â€”' : summary?.totalClaims ?? 0}
           </div>
         </div>
 
@@ -102,7 +100,7 @@ export default function CustomerDashboardPage() {
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
           </div>
           <div className="mt-3 text-3xl font-bold tabular-nums text-emerald-700">
-            {loading ? '—' : summary?.approvedClaims ?? 0}
+            {loading ? 'â€”' : summary?.approvedClaims ?? 0}
           </div>
         </div>
 
@@ -112,7 +110,7 @@ export default function CustomerDashboardPage() {
             <Clock className="h-4 w-4 text-amber-600" />
           </div>
           <div className="mt-3 text-3xl font-bold tabular-nums text-amber-700">
-            {loading ? '—' : summary?.pendingReviews ?? 0}
+            {loading ? 'â€”' : summary?.pendingReviews ?? 0}
           </div>
         </div>
 
@@ -122,12 +120,10 @@ export default function CustomerDashboardPage() {
             <ShieldAlert className="h-4 w-4 text-rose-600" />
           </div>
           <div className="mt-3 text-3xl font-bold tabular-nums text-rose-700">
-            {loading ? '—' : summary?.rejectedClaims ?? 0}
+            {loading ? 'â€”' : summary?.rejectedClaims ?? 0}
           </div>
         </div>
       </div>
-
-      {/* Prominent CTA Card */}
       <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#0B1E3D] to-[#163D73] p-6 text-white shadow-sm sm:flex-row sm:items-center">
         <div>
           <h2 className="text-lg font-bold">Need to file a new vehicle accident claim?</h2>
@@ -143,8 +139,6 @@ export default function CustomerDashboardPage() {
           Submit New Claim
         </Link>
       </div>
-
-      {/* Recent Claims Table */}
       <div className="mt-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
           <div>

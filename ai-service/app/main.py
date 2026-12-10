@@ -118,7 +118,7 @@ async def predict_image_authenticity(file: UploadFile = File(...)) -> Dict[str, 
         arch_label = "VehicleForensicCNN (PyTorch)"
         if model_manager.cnn_class_mapping:
             classes = ", ".join(sorted(model_manager.cnn_class_mapping.keys()))
-            arch_label = f"VehicleForensicCNN (PyTorch · {classes})"
+            arch_label = f"VehicleForensicCNN (PyTorch Â· {classes})"
         return {
             "prediction": prediction,
             "confidence": confidence,
@@ -134,8 +134,6 @@ async def predict_image_authenticity(file: UploadFile = File(...)) -> Dict[str, 
             ),
             "analysis_details": forensics["analysis_details"],
         }
-
-    # Explicit Demo Mode when no trained CNN checkpoint is connected
     return {
         "prediction": forensics["demo_prediction"],
         "confidence": forensics["demo_confidence"],

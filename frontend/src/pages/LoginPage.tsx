@@ -126,8 +126,6 @@ export default function LoginPage() {
             {submitting ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
-
-        {/* Demo Account Quick Fill */}
         <div className="mt-6 rounded-xl border border-sky-200 bg-sky-50/70 p-4">
           <div className="text-xs font-semibold text-[#0B1E3D]">Demo Accounts for Testing</div>
           <div className="mt-2.5 grid grid-cols-2 gap-2">

@@ -80,8 +80,6 @@ def train_torchvision_models():
     train_ds, _, train_loader, val_loader = get_dataloaders(32)
     class_to_idx = train_ds.class_to_idx
     print("Dataset classes:", class_to_idx)
-
-    # 1. ResNet18
     print("\n--- Training ResNet18 ---")
     resnet = tv_models.resnet18(weights=tv_models.ResNet18_Weights.DEFAULT)
     resnet.eval()
@@ -100,8 +98,6 @@ def train_torchvision_models():
         MODELS_DIR / "resnet18_damage.pth",
     )
     print(f"Saved resnet18_damage.pth | val_acc={rn_acc:.4f}")
-
-    # 2. MobileNetV2
     print("\n--- Training MobileNetV2 ---")
     mn2 = tv_models.mobilenet_v2(weights=tv_models.MobileNet_V2_Weights.DEFAULT)
     mn2.eval()
@@ -122,8 +118,6 @@ def train_torchvision_models():
         MODELS_DIR / "mobilenetv2_damage.pth",
     )
     print(f"Saved mobilenetv2_damage.pth | val_acc={mn2_acc:.4f}")
-
-    # 3. VGG16 (train final 4096->2 head on fc7 features for fast CPU training with standard VGG16 architecture)
     print("\n--- Training VGG16 ---")
     vgg = tv_models.vgg16(weights=tv_models.VGG16_Weights.DEFAULT)
     vgg.eval()

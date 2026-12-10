@@ -12,11 +12,8 @@ async function flushDisk() {
       await mongoose.connection.db.admin().command({ fsync: 1 });
     }
   } catch {
-    // ignore if closing
   }
 }
-
-// Register before models are compiled so every schema flushes to local disk when fallback is active
 mongoose.plugin((schema) => {
   schema.post('save', flushDisk);
   schema.post('deleteOne', flushDisk);

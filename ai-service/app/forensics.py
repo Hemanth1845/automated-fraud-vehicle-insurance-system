@@ -57,8 +57,6 @@ def _extract_exif(image: Image.Image) -> Dict[str, Any]:
                 text_val = str(value).strip()
                 if text_val:
                     parsed[tag_name] = text_val[:120]
-
-    # Also scan XMP / PNG text chunks / comment metadata for editing or AI markers
     extra_meta_parts: List[str] = []
     for k, v in (image.info or {}).items():
         if k in {"icc_profile", "exif"}:
@@ -103,8 +101,6 @@ def _compute_ela_and_heatmap(image: Image.Image) -> Tuple[float, float, float, s
     ela_mean = float(np.mean(diff))
     ela_std = float(np.std(diff))
     ela_max = float(np.max(diff))
-
-    # Build a downscaled visual ELA heatmap (max width 480px) for inspection
     gray_diff = np.mean(diff, axis=2)
     scale = 255.0 / max(float(np.percentile(gray_diff, 99.5)), 1.0)
     norm_diff = np.clip(gray_diff * scale, 0, 255).astype(np.uint8)
@@ -134,8 +130,6 @@ def analyze_image_forensics(image: Image.Image, file_size_bytes: int, filename: 
     arr_rgb = np.asarray(rgb, dtype=np.uint8)
     arr_bgr = cv2.cvtColor(arr_rgb, cv2.COLOR_RGB2BGR)
     gray = cv2.cvtColor(arr_bgr, cv2.COLOR_BGR2GRAY)
-
-    # 1. Image Quality Metrics
     laplacian_var = float(cv2.Laplacian(gray, cv2.CV_64F).var())
     mean_brightness = float(np.mean(gray))
     contrast_std = float(np.std(gray))
@@ -160,8 +154,6 @@ def analyze_image_forensics(image: Image.Image, file_size_bytes: int, filename: 
         "contrast_std": round(contrast_std, 2),
         "assessment": quality_rating,
     }
-
-    # 2. Noise Pattern & ELA Analysis
     ela_mean, ela_std, ela_max, ela_heatmap_url = _compute_ela_and_heatmap(rgb)
     denoised = cv2.medianBlur(arr_bgr, 3)
     residual = arr_bgr.astype(np.float32) - denoised.astype(np.float32)
@@ -187,8 +179,6 @@ def analyze_image_forensics(image: Image.Image, file_size_bytes: int, filename: 
         "anomaly_flagged": noise_flag,
         "assessment": noise_assessment,
     }
-
-    # 3. Texture Consistency Analysis (8x8 grid patch variance coefficient of variation)
     ph, pw = max(height // 8, 8), max(width // 8, 8)
     patch_lap_vars: List[float] = []
     lap_full = cv2.Laplacian(gray, cv2.CV_64F)
@@ -229,8 +219,6 @@ def analyze_image_forensics(image: Image.Image, file_size_bytes: int, filename: 
         "anomaly_flagged": texture_flag,
         "assessment": texture_assessment,
     }
-
-    # 4. Edge Artifact Analysis
     edges = cv2.Canny(gray, 80, 180)
     edge_density = float(np.mean(edges > 0))
     sobelx = cv2.Sobel(gray, cv2.CV_64F, 1, 0, ksize=3)
@@ -251,8 +239,6 @@ def analyze_image_forensics(image: Image.Image, file_size_bytes: int, filename: 
         "anomaly_flagged": edge_flag,
         "assessment": edge_assessment,
     }
-
-    # 5. Structural Irregularity (8x8 JPEG block boundary vs interior gradient ratio)
     gray_f = gray.astype(np.float32)
     if height >= 24 and width >= 24:
         v_diff = np.abs(np.diff(gray_f, axis=1))
@@ -279,12 +265,8 @@ def analyze_image_forensics(image: Image.Image, file_size_bytes: int, filename: 
         "anomaly_flagged": structural_flag,
         "assessment": structural_assessment,
     }
-
-    # 6. Metadata & Continuous Multi-Signal Heuristic Risk Scoring (Demo Mode)
     metadata = _extract_exif(image)
     findings: List[str] = []
-
-    # Continuous contributions derived directly from measured image properties
     ela_component = float(np.clip((ela_std - 1.5) * 2.1, 0.0, 18.0))
     noise_low_component = float(np.clip((2.4 - noise_mean_std) * 6.5, 0.0, 15.0))
     noise_spread_component = float(np.clip(noise_channel_spread * 3.5, 0.0, 8.0))

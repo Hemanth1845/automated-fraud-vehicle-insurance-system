@@ -25,7 +25,6 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
-      {/* Top Navbar */}
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-8">
           <Link to="/" className="flex items-center gap-3">
@@ -81,8 +80,6 @@ export default function LandingPage() {
           </div>
         </div>
       </header>
-
-      {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#081730] via-[#0E2954] to-[#133D7A] py-20 text-white sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -98,7 +95,7 @@ export default function LandingPage() {
               inspects noise residuals, texture consistency, edge artifacts, and metadata to distinguish{' '}
               <strong className="font-semibold text-emerald-300">AUTHENTIC</strong> camera photos from{' '}
               <strong className="font-semibold text-rose-300">SUSPICIOUS</strong> AI-generated or edited
-              submissions—empowering investigators with auditable evidence.
+              submissionsâ€”empowering investigators with auditable evidence.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
@@ -130,8 +127,6 @@ export default function LandingPage() {
               </span>
             </div>
           </div>
-
-          {/* Interactive-looking Preview Card */}
           <div className="lg:col-span-5">
             <div className="rounded-2xl border border-white/15 bg-white/10 p-6 shadow-2xl backdrop-blur-md">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
@@ -178,8 +173,6 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
-      {/* How It Works */}
       <section id="how-it-works" className="bg-[#F4F7FB] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="mx-auto max-w-2xl text-center">
@@ -238,8 +231,6 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
-      {/* Key Features */}
       <section id="features" className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="mx-auto max-w-2xl text-center">
@@ -299,8 +290,6 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
-      {/* Benefits */}
       <section id="benefits" className="bg-[#0B1E3D] py-20 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-2">
@@ -333,7 +322,7 @@ export default function LandingPage() {
                 },
                 {
                   title: 'Zero Automated Denials',
-                  desc: 'AI serves strictly as decision support—authorized investigators hold final say.',
+                  desc: 'AI serves strictly as decision supportâ€”authorized investigators hold final say.',
                 },
               ].map((b) => (
                 <div key={b.title} className="rounded-2xl border border-white/10 bg-white/5 p-5">
@@ -345,8 +334,6 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
-      {/* Footer */}
       <footer className="border-t border-slate-200 bg-white py-10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-8 sm:text-left">
           <div>
@@ -354,7 +341,7 @@ export default function LandingPage() {
               AI-Based Vehicle Insurance Fraud Detection Using Image Authenticity Verification
             </div>
             <div className="mt-1 text-xs text-slate-500">
-              React + Vite + Tailwind CSS · Node.js + Express + MongoDB · Python FastAPI + PyTorch CNN
+              React + Vite + Tailwind CSS Â· Node.js + Express + MongoDB Â· Python FastAPI + PyTorch CNN
             </div>
           </div>
           <div className="flex gap-5 text-xs font-semibold text-slate-600">

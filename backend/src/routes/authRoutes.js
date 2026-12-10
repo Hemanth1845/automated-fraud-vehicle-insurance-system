@@ -28,8 +28,6 @@ function sanitizeUser(user) {
     createdAt: user.createdAt,
   };
 }
-
-// POST /api/auth/register
 router.post('/register', async (req, res, next) => {
   try {
     const { name, email, password, role, phone, policyNumber, department } = req.body;
@@ -73,8 +71,6 @@ router.post('/register', async (req, res, next) => {
     next(err);
   }
 });
-
-// POST /api/auth/login
 router.post('/login', async (req, res, next) => {
   try {
     const { email, password } = req.body;
@@ -104,13 +100,9 @@ router.post('/login', async (req, res, next) => {
     next(err);
   }
 });
-
-// GET /api/auth/profile
 router.get('/profile', authenticate, (req, res) => {
   res.json({ user: sanitizeUser(req.user) });
 });
-
-// PUT /api/auth/profile
 router.put('/profile', authenticate, async (req, res, next) => {
   try {
     const { name, phone, policyNumber, department } = req.body;
@@ -132,8 +124,6 @@ router.put('/profile', authenticate, async (req, res, next) => {
     next(err);
   }
 });
-
-// PUT /api/auth/change-password
 router.put('/change-password', authenticate, async (req, res, next) => {
   try {
     const { currentPassword, newPassword } = req.body;
